@@ -66,6 +66,12 @@ function Login() {
     }
   };
 
+  const handleDemoLogin = () => {
+  navigate("/patients", {
+    state: { demoMode: true }
+  });
+};
+
   return (
     <div className="login-container">
       <img src={assets.doc_logo} alt="MediEase Logo" className="login-logo" />
@@ -123,7 +129,17 @@ function Login() {
           </span>
         </p>
       </div>
+      <button
+  type="button"
+  className="demo-btn"
+  onClick={handleDemoLogin}
+>
+  Explore Demo Dashboard
+</button>
 
+<p className="demo-note">
+  No login required for demo access.
+</p>
       <ToastContainer />
     </div>
   );
