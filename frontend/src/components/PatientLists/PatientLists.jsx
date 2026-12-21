@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import "./PatientLists.css";
 import { FiEye, FiEdit, FiTrash } from "react-icons/fi";
@@ -7,27 +8,71 @@ import PrescriptionPopup from "../PrescriptionPopup/PrescriptionPopup";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-const PatientLists = () => {
+// Fictional demo records
+const demoPatients = [
+  {
+    _id: "demo1",
+    name: "Aarav Sharma",
+    age: 32,
+    gender: "Male",
+    contact_no: "9000000001",
+    disease: "Hypertension"
+  },
+  {
+    _id: "demo2",
+    name: "Priya Patel",
+    age: 27,
+    gender: "Female",
+    contact_no: "9000000002",
+    disease: "Migraine"
+  },
+  {
+    _id: "demo3",
+    name: "Rahul Verma",
+    age: 45,
+    gender: "Male",
+    contact_no: "9000000003",
+    disease: "Type 2 Diabetes"
+  },
+  {
+    _id: "demo4",
+    name: "Sneha Joshi",
+    age: 36,
+    gender: "Female",
+    contact_no: "9000000004",
+    disease: "Thyroid Disorder"
+  },
+  {
+    _id: "demo5",
+    name: "Rohan Mehta",
+    age: 51,
+    gender: "Male",
+    contact_no: "9000000005",
+    disease: "Arthritis"
+  }
+];
+
+const PatientLists = ({ demoMode = false }) => {
   const [patients, setPatients] = useState([]);
   const [viewPatient, setViewPatient] = useState(null);
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [showPrescription, setShowPrescription] = useState(false);
 
-  /* ------------------------------
-        FETCH PATIENTS
-  ------------------------------- */
   const fetchPatients = async () => {
+    if (demoMode) {
+      setPatients(demoPatients);
+      return;
+    }
+
     try {
       const res = await axiosClient.get("/api/patients/get-patients");
 
-      console.log("Backend Response:", res.data);
-
-      if (!res.data.success) {
+      if (res.data.success) {
+        setPatients(res.data.data || []);
+      } else {
         toast.error(res.data.message);
-        return setPatients([]); // FIXED
+        setPatients([]);
       }
-
-      setPatients(res.data.data || []); // FIXED
     } catch (error) {
       console.error("Axios Error:", error);
       toast.error("Failed to load patients");
@@ -36,37 +81,48 @@ const PatientLists = () => {
 
   useEffect(() => {
     fetchPatients();
-  }, []);
+  }, [demoMode]);
 
-  /* ------------------------------
-        VIEW POPUP
-  ------------------------------- */
   const handleView = (patient) => setViewPatient(patient);
   const closeView = () => setViewPatient(null);
 
-  /* ------------------------------
-        UPDATE PATIENT
-  ------------------------------- */
-  const handleUpdate = (updatedPatient) => {
+  const handleUpdate = async (updatedPatient) => {
+    if (demoMode) {
+      setPatients((prev) =>
+        prev.map((p) =>
+          p._id === updatedPatient._id ? updatedPatient : p
+        )
+      );
+      return;
+    }
+
     setPatients((prev) =>
-      prev.map((p) => (p._id === updatedPatient._id ? updatedPatient : p))
+      prev.map((p) =>
+        p._id === updatedPatient._id ? updatedPatient : p
+      )
     );
   };
 
-  /* ------------------------------
-        PRESCRIPTION POPUP
-  ------------------------------- */
   const openPrescription = (patient) => {
+    if (demoMode) {
+      toast.info("Prescription feature requires the backend server.");
+      return;
+    }
+
     setSelectedPatient(patient);
     setShowPrescription(true);
   };
+
   const closePrescription = () => setShowPrescription(false);
 
-  /* ------------------------------
-        DELETE PATIENT
-  ------------------------------- */
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure?")) return;
+
+    if (demoMode) {
+      setPatients((prev) => prev.filter((p) => p._id !== id));
+      toast.success("Demo patient removed");
+      return;
+    }
 
     try {
       await axiosClient.delete(`/api/patients/delete-patient/${id}`);
@@ -80,8 +136,14 @@ const PatientLists = () => {
   return (
     <div className="main-content">
       <div className="all-patients-container">
+
         <div className="heading">
           <p>All Patients</p>
+          {demoMode && (
+            <small style={{ color: "#238636" }}>
+              Demo Mode – Sample Data
+            </small>
+          )}
         </div>
 
         <div className="patients-container">
@@ -116,6 +178,7 @@ const PatientLists = () => {
           patient={viewPatient}
           onClose={closeView}
           onUpdate={handleUpdate}
+          demoMode={demoMode}
         />
       )}
 
