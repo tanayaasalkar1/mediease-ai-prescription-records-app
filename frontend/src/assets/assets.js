@@ -1,9 +1,7 @@
-import mediease_logo from './mediease_logo.jpg';
-import bg from './bg.jpg'
+import mediease_logo from './mediease-logo.svg';
 
 export const assets = {
     mediease_logo,
-    bg
 }
 
 export const patients = [

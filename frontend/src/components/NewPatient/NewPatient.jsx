@@ -83,7 +83,7 @@ const NewPatient = () => {
     !formData.Disease;
 
   return (
-    <div className="main-content">
+    <div className="new-patient-page">   
       <div className="add-patient-page-left">
         <h2 className="page-title">Add New Patient</h2>
 

@@ -1,160 +1,78 @@
-/* =============================
-   MAIN CONTAINER (Default)
-============================= */
-.main-content {
-  margin-left: 95px;
-  padding: 20px;
-  background-color: #f9fafb; 
-  min-height: 100vh;
-  transition: margin-left 0.3s ease; 
-}
-.all-patients-container {
-  margin: 70px 0 0 70px;
+.patients-page {
+  min-height: calc(100vh - 4rem);
+  color: #0b1f44;
+  font-family: 'Atkinson Hyperlegible', Verdana, sans-serif;
 }
 
-.heading {
-  margin-bottom: 20px;
-  font-weight: 500;
-  font-size: 30px;
-  color: rgb(23, 23, 121);
-}
-
-.patients {
-  display: grid;
-  grid-template-columns: 50% 15% 20% 15%;
-  border: 1px solid rgb(226, 223, 223);
-  padding: 20px;
-  border-radius: 15px;
-  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-  margin-top: 10px;
-  font-size: 16px;
+.patients-header {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  background-color: #fff;
+  gap: 16px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: #0b1f44;
+  color: #f4f4f1;
+}
+.patients-header h1 { margin: 0; font-size: 1.8rem; color: inherit; }
+.patients-count { margin: 0; }
+.patients-count strong { font-size: 2rem; }
+
+.patients-list { list-style: none; margin: 20px 0 0; padding: 0; }
+
+.patient-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 16px 20px;
+  border: 1px solid #dfe2e8;
+  border-radius: 12px;
+  background: #fff;
 }
 
-/* =============================
-   ICONS / ACTION LINKS
-============================= */
-.view,
-.edit {
-  color: blue;
-  font-size: 18px;
+.patient-initial {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #e7eaf0;
+  font-weight: 700;
+}
+
+.patient-info { flex: 1; min-width: 180px; }
+.patient-info strong, .patient-info small { display: block; }
+.patient-info small { color: #555f73; }
+
+.patient-disease {
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: #e7eaf0;
+  font-size: 0.85rem;
+}
+
+.patient-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.patient-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid #c9ced8;
+  border-radius: 8px;
+  background: #fff;
+  color: #0b1f44;
+  font: inherit;
   cursor: pointer;
 }
+.patient-actions button:hover { background: #0b1f44; color: #fff; }
+.patient-actions .delete { color: #b42318; }
+.patient-actions .delete:hover { background: #b42318; color: #fff; }
 
-.delete {
-  color: red;
-  font-size: 18px;
-  cursor: pointer;
-}
+.patients-empty { margin-top: 40px; text-align: center; }
 
-.menu-icon {
-  font-size: 15px;
-  color: #2563eb;
-  transition: color 0.2s ease;
-  margin-right: 5px;
-}
-
-/* =============================
-   RESPONSIVE DESIGN
-============================= */
-
-/* ----- iPad Pro (1025px – 1199px) ----- */
-@media (min-width: 1025px) and (max-width: 1199px) {
-  .all-patients-container {
-    margin: 65px 40px 0 40px;
-  }
-
-  .heading {
-    font-size: 28px;
-  }
-
-  .patients {
-    grid-template-columns: 55% 15% 15% 15%;
-    font-size: 15.5px;
-    padding: 18px;
-  }
-}
-
-/* ----- iPad Air / Mini (768px – 1024px) ----- */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .all-patients-container {
-    margin: 60px 25px 0 25px;
-  }
-
-  .heading {
-    font-size: 25px;
-    text-align: center;
-  }
-
-  .patients {
-    grid-template-columns: 1fr 1fr; /* Two columns for better balance */
-    gap: 10px;
-    padding: 16px;
-    font-size: 14.5px;
-  }
-
-  .view,
-  .edit,
-  .delete {
-    font-size: 14.5px;
-  }
-}
-
-/* ----- Large Mobile (481px – 767px) ----- */
-@media (min-width: 481px) and (max-width: 767px) {
-  .all-patients-container {
-    margin: 55px 15px 0 15px;
-  }
-
-  .heading {
-    font-size: 22px;
-    text-align: center;
-  }
-
-  .patients {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    padding: 15px;
-    font-size: 14px;
-    gap: 8px;
-  }
-
-  .view,
-  .edit,
-  .delete {
-    font-size: 13.5px;
-  }
-}
-
-/* ----- Small Mobile (≤ 480px) ----- */
-@media (max-width: 480px) {
-    .main-content{
-        margin-left: 0px;
-    }
-  .all-patients-container {
-    margin: 45px 10px 0 10px;
-  }
-
-  .heading {
-    font-size: 20px;
-    text-align: center;
-  }
-
-  .patients {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-    padding: 12px;
-    font-size: 13.5px;
-  }
-
-  .view,
-  .edit,
-  .delete {
-    font-size: 13px;
-  }
+@media (max-width: 768px) {
+  .patients-page { padding-top: 48px; }
+  .patient-actions { width: 100%; }
 }

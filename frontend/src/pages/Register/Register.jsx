@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import "./Register.css";
-import { assets } from "../../assets/assets";
+import logo from "../../assets/mediease-logo.svg";
+import { useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { useNavigate } from "react-router-dom";
 import axiosClient from "../../utils/axiosClient";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
@@ -49,11 +49,9 @@ function Register() {
     }
 
     try {
-      const response = await axiosClient.post(
-        "/api/auth/register",
-        formData,
-        { withCredentials: true }
-      );
+      const response = await axiosClient.post("/api/auth/register", formData, {
+        withCredentials: true,
+      });
 
       if (response.data.success) {
         toast.success("Registration successful!", { autoClose: 1500 });
@@ -71,69 +69,74 @@ function Register() {
 
   return (
     <div className="register-container">
-      <img src={assets.doc_logo} className="register-logo" alt="MediEase Logo" />
+      <aside className="register-side">
+        <div className="register-brand">
+          <img src={logo} alt="" />
+          <span>MediEase</span>
+        </div>
+        <h1>Join MediEase and manage patients smarter.</h1>
+      </aside>
 
-      <div className="register-box">
-        <h2>Create Account</h2>
-        <p>Join MediEase and manage patients smarter</p>
+      <main className="register-main">
+        <div className="register-box">
+          <h2>Create account</h2>
+          <p>Set up your doctor account</p>
 
-        <form onSubmit={handleSubmit}>
-
-          {/* NAME */}
-          <div className="input-group">
-            <label>Name</label>
-            <input
-              type="text"
-              name="name"
-              placeholder="Enter your name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          {/* EMAIL */}
-          <div className="input-group">
-            <label>Email</label>
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          {/* PASSWORD WITH SHOW/HIDE */}
-          <div className="input-group password-group">
-            <label>Password</label>
-
-            <div className="password-wrapper">
+          <form onSubmit={handleSubmit}>
+            <div className="input-group">
+              <label htmlFor="name">Name</label>
               <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                placeholder="Create a strong password"
-                value={formData.password}
+                id="name"
+                type="text"
+                name="name"
+                placeholder="Enter your name"
+                value={formData.name}
                 onChange={handleChange}
                 required
               />
-
-              {/* Eye icon */}
-              <span className="password-toggle" onClick={togglePassword}>
-                {showPassword ? <FiEyeOff /> : <FiEye />}
-              </span>
             </div>
 
-            {/* Error message */}
-            <p className="error-message">{error}</p>
-          </div>
+            <div className="input-group">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
 
-          <button type="submit" className="register-btn">
-            Register
-          </button>
-        </form>
-      </div>
+            <div className="input-group">
+              <label htmlFor="password">Password</label>
+              <div className="password-wrapper">
+                <input
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  placeholder="Create a strong password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  required
+                />
+                <button
+                  type="button"
+                  className="password-toggle"
+                  onClick={togglePassword}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? <FiEyeOff /> : <FiEye />}
+                </button>
+              </div>
+              <p className="error-message">{error}</p>
+            </div>
+
+            <button type="submit" className="register-btn">Register</button>
+          </form>
+        </div>
+      </main>
 
       <ToastContainer />
     </div>

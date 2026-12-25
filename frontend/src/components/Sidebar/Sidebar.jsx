@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from "react";
-import { assets } from "../../assets/assets";
+import logo from "../../assets/mediease-logo.svg";
 import "./Sidebar.css";
 import {
   FiUsers,
@@ -100,11 +100,7 @@ const Sidebar = ({ children }) => {
         }`}
       >
         <div className="doc-logo">
-          <img
-            className="doc-img"
-            src={assets.doc_logo}
-            alt="MediEase Logo"
-          />
+        <img className="doc-img" src={logo} alt="MediEase Logo" />
         </div>
 
         <ul>
